@@ -1,7 +1,7 @@
 """Implements dataloaders for generic MIMIC tasks."""
 from tqdm import tqdm
-from robustness.tabular_robust import add_tabular_noise
-from robustness.timeseries_robust import add_timeseries_noise
+from ...robustness.tabular_robust import add_tabular_noise
+from ...robustness.timeseries_robust import add_timeseries_noise
 import sys
 import os
 import numpy as np

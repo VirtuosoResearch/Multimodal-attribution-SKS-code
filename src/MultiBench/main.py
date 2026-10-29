@@ -1,9 +1,15 @@
 import os
 import sys
-from models import Transformer, Linear
-from train import UML, train, set_seed
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "src.MultiBench"
+
+from .models import Transformer, Linear
+from .train import UML, train, set_seed
 from torch import optim
-from datasets.affect.get_data import get_dataloader
+from .datasets.affect.get_data import get_dataloader
 import torch
 import yaml
 from itertools import product
@@ -80,7 +86,7 @@ def main(args):
             eval_train_loader, eval_valid_loader, eval_test_loader = get_dataloader('./data_files/humor.pkl', batch_size=batch_size, data_type='humor', train_shuffle=False)
             
         elif args.ds_name == 'mimic':
-            from datasets.mimic.get_data import get_dataloader as get_mimic_dataloader
+            from .datasets.mimic.get_data import get_dataloader as get_mimic_dataloader
             batch_size = 128
             indims = [5, 12]
             train_loader, *_ = get_mimic_dataloader(7, batch_size=batch_size, imputed_path='./data_files/im.pk')
